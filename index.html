@@ -3,649 +3,151 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>IMD Bihar — Multi Language Translator</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <title>IMD | Multi Language Translator</title>
   <style>
-    :root {
-      --ink: #0D3B4C;
-      --ink-deep: #082A35;
-      --teal: #1A9B8E;
-      --teal-dark: #145C68;
-      --sky: #F1F6F9;
-      --surface: #FFFFFF;
-      --border: #D5E2E8;
-      --text: #1B3440;
-      --muted: #526D7A;
-      --ok: #12805C;
-      --ok-bg: #E8F7F1;
-      --err: #B42318;
-      --err-bg: #FEF3F2;
+    *, *::before, *::after {
+      box-sizing: border-box;
     }
-
-    *, *::before, *::after { box-sizing: border-box; }
 
     html, body {
       margin: 0;
       padding: 0;
-      font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(ellipse 900px 500px at 15% -10%, rgba(26, 155, 142, 0.10), transparent),
-        var(--sky);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .container {
       width: 100%;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 24px;
-      flex: 1;
+      height: 100%;
+      overflow: hidden;
+      background: #F1F6F9;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     }
 
-    .navbar {
-      background: linear-gradient(115deg, var(--ink-deep) 0%, var(--ink) 55%, var(--teal-dark) 100%);
-      padding: 20px 30px;
-      border-radius: 0 0 20px 20px;
-      color: #F3F7FB;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-      box-shadow: 0 10px 30px rgba(13, 59, 76, 0.25);
-      margin-bottom: 24px;
-    }
-
-    .navbar-left { display: flex; align-items: center; gap: 16px; }
-    .navbar-left h1 {
-      margin: 0;
-      font-family: 'Fraunces', Georgia, serif;
-      font-weight: 600;
-      font-size: 24px;
-      line-height: 1.2;
-    }
-    .navbar-left p { margin: 4px 0 0; font-size: 13.5px; color: #A8D5D0; }
-
-    .navbar-right {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      text-align: right;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11.5px;
-      color: #8FC9C2;
-      line-height: 1.7;
-    }
-
-    .tag {
-      display: inline-block;
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      border-radius: 5px;
-      padding: 1px 7px;
-      margin: 0 4px;
-      white-space: nowrap;
-    }
-
-    .logo-box {
-      background: rgba(255, 255, 255, 0.96);
-      border-radius: 12px;
-      padding: 5px 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-      flex-shrink: 0;
-    }
-    .logo-imd { height: 60px; width: auto; display: block; object-fit: contain; }
-    .logo-iit { height: 50px; width: auto; display: block; object-fit: contain; }
-
-    .status-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .eyebrow {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--teal);
-    }
-
-    .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12.5px;
-      font-weight: 500;
-      padding: 5px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-    }
-    .status-badge.ok { background: var(--ok-bg); border-color: #A6E3CD; color: var(--ok); }
-    .status-badge.err { background: var(--err-bg); border-color: #FECDCA; color: var(--err); }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 8px 24px rgba(13, 59, 76, 0.06);
-      margin-bottom: 20px;
-    }
-
-    .controls {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 14px;
-      align-items: end;
-      margin-bottom: 18px;
-    }
-
-    .field label {
+    #app-frame {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      border: 0;
       display: block;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-
-    select, input[type="password"], input[type="text"], textarea {
-      width: 100%;
-      font-family: inherit;
-      font-size: 14.5px;
-      color: var(--text);
-      background: #FAFCFD;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    select:focus, input:focus, textarea:focus {
-      outline: none;
-      border-color: var(--teal);
-      box-shadow: 0 0 0 3px rgba(26, 155, 142, 0.15);
       background: #FFFFFF;
     }
 
-    .remember-wrap {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 6px;
-    }
-
-    .io-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 18px;
-    }
-
-    .panel-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-
-    .panel-head label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-
-    .counter {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    textarea {
-      min-height: 220px;
-      resize: vertical;
-      line-height: 1.65;
-    }
-
-    textarea[readonly] {
-      background: #F4F8FA;
-    }
-
-    .action-bar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-top: 16px;
-    }
-
-    .btn-group { display: flex; flex-wrap: wrap; gap: 10px; }
-
-    button, .btn-link {
-      display: inline-flex;
+    #offline-screen {
+      position: fixed;
+      inset: 0;
+      display: none;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      font-family: inherit;
+      padding: 24px;
+      background: #F1F6F9;
+      color: #0D3B4C;
+    }
+
+    .offline-card {
+      max-width: 480px;
+      width: 100%;
+      background: #FFFFFF;
+      border: 1px solid #D5E2E8;
+      border-radius: 16px;
+      padding: 28px 26px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(13, 59, 76, 0.10);
+    }
+
+    .offline-logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+
+    .offline-logos img {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .offline-card h1 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: #0D3B4C;
+    }
+
+    .offline-card p {
+      margin: 0 0 18px;
       font-size: 14px;
-      font-weight: 600;
+      line-height: 1.55;
+      color: #526D7A;
+    }
+
+    .offline-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
       padding: 10px 18px;
       border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
       border: 1px solid transparent;
       cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
     }
 
     .btn-primary {
-      background: linear-gradient(120deg, var(--ink) 0%, var(--teal-dark) 100%);
+      background: linear-gradient(120deg, #0D3B4C 0%, #145C68 100%);
       color: #FFFFFF;
-      box-shadow: 0 6px 16px rgba(13, 59, 76, 0.22);
     }
-    .btn-primary:hover:not(:disabled) {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 20px rgba(13, 59, 76, 0.28);
-    }
-    .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
 
     .btn-secondary {
       background: #F4F8FA;
-      color: var(--ink);
-      border-color: var(--border);
-    }
-    .btn-secondary:hover { background: #E8F1F5; }
-
-    .meta {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11.5px;
-      color: var(--muted);
-    }
-
-    .alert {
-      display: none;
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      line-height: 1.5;
-    }
-    .alert.show { display: block; }
-    .alert.err { background: var(--err-bg); border: 1px solid #FECDCA; color: var(--err); }
-    .alert.ok { background: var(--ok-bg); border: 1px solid #A6E3CD; color: var(--ok); }
-
-    details summary {
-      cursor: pointer;
-      font-weight: 600;
-      color: var(--ink);
-      font-size: 14.5px;
-    }
-
-    pre {
-      background: var(--ink-deep);
-      color: #E4F1F5;
-      padding: 14px 16px;
-      border-radius: 10px;
-      overflow-x: auto;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 12.5px;
-      line-height: 1.6;
-      margin: 12px 0 0;
-    }
-
-    code {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 0.92em;
-      background: #EAF2F5;
-      color: var(--ink);
-      padding: 1px 5px;
-      border-radius: 4px;
-    }
-    pre code { background: transparent; color: inherit; padding: 0; }
-
-    footer {
-      margin-top: 24px;
-      padding: 20px 16px 26px;
-      text-align: center;
-      font-size: 13.5px;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-    }
-    footer .footer-title { font-weight: 600; color: var(--ink); margin-bottom: 6px; font-size: 14.5px; }
-    footer a { color: var(--teal-dark); text-decoration: none; margin: 0 6px; }
-    footer a:hover { text-decoration: underline; }
-
-    @media (max-width: 800px) {
-      .container { padding: 0 14px; }
-      .navbar { flex-direction: column; align-items: flex-start; padding: 18px 20px; }
-      .navbar-right { width: 100%; justify-content: space-between; text-align: left; }
-      .io-grid { grid-template-columns: 1fr; }
-      .logo-imd { height: 48px; }
-      .logo-iit { height: 42px; }
+      color: #0D3B4C;
+      border-color: #D5E2E8;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="navbar">
-      <div class="navbar-left">
-        <div class="logo-box">
-          <img src="logo/imd_logo.png" class="logo-imd" alt="IMD Patna Logo" />
-        </div>
-        <div>
-          <h1>India Meteorological Department</h1>
-          <p>IMD Bihar &nbsp;|&nbsp; Multi Language Translator</p>
-        </div>
+  <iframe
+    id="app-frame"
+    src="https://abu-mark-directories-expect.trycloudflare.com/"
+    title="IMD Bihar — Multi Language Translator"
+    allow="clipboard-write; clipboard-read; fullscreen"
+    allowfullscreen
+    referrerpolicy="no-referrer-when-downgrade"
+  ></iframe>
+
+  <div id="offline-screen" role="alert">
+    <div class="offline-card">
+      <div class="offline-logos">
+        <img src="logo/imd_logo.png" alt="IMD Patna" />
+        <img src="logo/iitplogo.png" alt="IIT Patna" />
       </div>
-      <div class="navbar-right">
-        <div>
-          Official Content Translation Tool<br />
-          Any language <span class="tag">⇄</span> Any language
-        </div>
-        <div class="logo-box">
-          <img src="logo/iitplogo.png" class="logo-iit" alt="IIT Patna Logo" />
-        </div>
+      <h1>Translator Server Temporarily Unavailable</h1>
+      <p>
+        The backend GPU server could not be reached right now. Please try again in a moment
+        or open the server link directly.
+      </p>
+      <div class="offline-actions">
+        <button class="btn btn-primary" type="button" onclick="window.location.reload()">Retry</button>
+        <a id="direct-link" class="btn btn-secondary" href="https://abu-mark-directories-expect.trycloudflare.com/" target="_blank" rel="noopener">Open Direct Link</a>
       </div>
-    </header>
-
-    <main>
-      <div class="status-row">
-        <div class="eyebrow">IMD Patna × IIT Patna &nbsp;·&nbsp; Live API Translator</div>
-        <div id="api-status" class="status-badge">
-          <span class="dot"></span>
-          <span id="api-status-text">Checking API status…</span>
-        </div>
-      </div>
-
-      <section class="card">
-        <div class="controls">
-          <div class="field">
-            <label for="source-lang">Source Language</label>
-            <select id="source-lang">
-              <option value="English">English</option>
-              <option value="Hindi">Hindi</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="target-lang">Target Language</label>
-            <select id="target-lang"></select>
-          </div>
-          <div class="field">
-            <label for="api-key">API Key (<code>X-API-Key</code>)</label>
-            <input id="api-key" type="password" placeholder="Enter your API key (imd_...)" autocomplete="off" />
-            <div class="remember-wrap">
-              <input id="remember-key" type="checkbox" />
-              <label for="remember-key" style="margin:0; font-weight:400;">Remember only in this browser</label>
-            </div>
-          </div>
-        </div>
-
-        <div class="io-grid">
-          <div>
-            <div class="panel-head">
-              <label for="source-text">Source Text</label>
-              <span class="counter" id="word-count">0 words</span>
-            </div>
-            <textarea id="source-text" placeholder="Enter weather bulletin text here…"></textarea>
-          </div>
-
-          <div>
-            <div class="panel-head">
-              <label for="output-text">Translation</label>
-              <span class="counter" id="output-model"></span>
-            </div>
-            <textarea id="output-text" readonly placeholder="Translated output will appear here…"></textarea>
-          </div>
-        </div>
-
-        <div class="action-bar">
-          <div class="btn-group">
-            <button id="translate-btn" class="btn-primary" type="button">Translate</button>
-            <button id="copy-btn" class="btn-secondary" type="button">Copy Output</button>
-            <button id="clear-btn" class="btn-secondary" type="button">Clear</button>
-          </div>
-          <div class="meta" id="translate-meta">Ready</div>
-        </div>
-
-        <div id="alert-box" class="alert" role="alert"></div>
-      </section>
-
-      <section class="card">
-        <details>
-          <summary>Developer API Details &amp; cURL Example</summary>
-          <p style="font-size:14px; color:var(--muted); margin:12px 0 6px;">
-            Interactive Swagger docs:
-            <a id="docs-link" href="#" target="_blank" rel="noopener" style="color:var(--teal-dark);"></a>
-          </p>
-          <pre><code id="curl-example"></code></pre>
-          <p style="font-size:12.5px; color:var(--muted); margin:10px 0 0;">
-            Security note: Your API key is never stored in this repository. It is only sent directly
-            from your browser over HTTPS in the <code>X-API-Key</code> header.
-          </p>
-        </details>
-      </section>
-    </main>
+    </div>
   </div>
 
-  <footer>
-    <div class="footer-title">India Meteorological Department — Meteorological Centre, Patna</div>
-    <div>
-      <a href="https://mausam.imd.gov.in/patna/" target="_blank" rel="noopener">IMD Patna</a> |
-      <a href="https://mausam.imd.gov.in/" target="_blank" rel="noopener">IMD India</a> |
-      <a href="https://www.iitp.ac.in/" target="_blank" rel="noopener">IIT Patna</a> |
-      <a href="https://www.iitp.ac.in/~ai-nlp-ml/" target="_blank" rel="noopener">AI–NLP–ML Group</a> |
-      <a href="https://github.com/Abhishek5120/imd_patna_translate" target="_blank" rel="noopener">GitHub</a>
-    </div>
-  </footer>
-
   <script>
-    const API_BASE_URL = "https://schedule-photograph-earth-creative.trycloudflare.com";
-    const SUPPORTED_PAIRS = {
-      English: ["Hindi", "Maithili", "Urdu"],
-      Hindi: ["Maithili", "Urdu"],
-    };
-    const STORAGE_KEY = "imd_translate_api_key";
+    const STREAMLIT_URL = "https://abu-mark-directories-expect.trycloudflare.com";
+    const frame = document.getElementById("app-frame");
+    const offline = document.getElementById("offline-screen");
 
-    const sourceLangEl = document.getElementById("source-lang");
-    const targetLangEl = document.getElementById("target-lang");
-    const apiKeyEl = document.getElementById("api-key");
-    const rememberEl = document.getElementById("remember-key");
-    const sourceTextEl = document.getElementById("source-text");
-    const outputTextEl = document.getElementById("output-text");
-    const wordCountEl = document.getElementById("word-count");
-    const outputModelEl = document.getElementById("output-model");
-    const translateBtn = document.getElementById("translate-btn");
-    const copyBtn = document.getElementById("copy-btn");
-    const clearBtn = document.getElementById("clear-btn");
-    const metaEl = document.getElementById("translate-meta");
-    const alertBox = document.getElementById("alert-box");
-    const statusBadge = document.getElementById("api-status");
-    const statusText = document.getElementById("api-status-text");
-    const docsLink = document.getElementById("docs-link");
-    const curlExample = document.getElementById("curl-example");
-
-    // Populate API docs link and cURL snippet
-    docsLink.href = `${API_BASE_URL}/docs`;
-    docsLink.textContent = `${API_BASE_URL}/docs`;
-    curlExample.textContent =
-`curl -X POST "${API_BASE_URL}/translate" \\
-  -H "Content-Type: application/json" \\
-  -H "X-API-Key: YOUR_API_KEY" \\
-  -d '{
-    "text": "Light to moderate rain is likely over Patna in next 24 hours.",
-    "source_lang": "English",
-    "target_lang": "Hindi"
-  }'`;
-
-    function updateTargets() {
-      const options = SUPPORTED_PAIRS[sourceLangEl.value] || [];
-      const prev = targetLangEl.value;
-      targetLangEl.innerHTML = "";
-      options.forEach((lang) => {
-        const opt = document.createElement("option");
-        opt.value = lang;
-        opt.textContent = lang;
-        targetLangEl.appendChild(opt);
+    // Check health silently; show a clean fallback card only if unreachable.
+    fetch(`${STREAMLIT_URL}/_stcore/health`, { mode: "no-cors", cache: "no-store" })
+      .catch(() => {
+        frame.style.display = "none";
+        offline.style.display = "flex";
       });
-      if (options.includes(prev)) targetLangEl.value = prev;
-    }
-
-    function updateWordCount() {
-      const text = sourceTextEl.value.trim();
-      const words = text ? text.split(/\s+/).length : 0;
-      wordCountEl.textContent = `${words} ${words === 1 ? "word" : "words"}`;
-    }
-
-    function showAlert(msg, type = "err") {
-      alertBox.textContent = msg;
-      alertBox.className = `alert show ${type}`;
-    }
-
-    function hideAlert() {
-      alertBox.className = "alert";
-      alertBox.textContent = "";
-    }
-
-    // Load remembered API key (local to visitor's browser only)
-    try {
-      const savedKey = localStorage.getItem(STORAGE_KEY);
-      if (savedKey) {
-        apiKeyEl.value = savedKey;
-        rememberEl.checked = true;
-      }
-    } catch (_) {}
-
-    rememberEl.addEventListener("change", () => {
-      try {
-        if (rememberEl.checked && apiKeyEl.value.trim()) {
-          localStorage.setItem(STORAGE_KEY, apiKeyEl.value.trim());
-        } else {
-          localStorage.removeItem(STORAGE_KEY);
-        }
-      } catch (_) {}
-    });
-
-    apiKeyEl.addEventListener("input", () => {
-      try {
-        if (rememberEl.checked) {
-          localStorage.setItem(STORAGE_KEY, apiKeyEl.value.trim());
-        }
-      } catch (_) {}
-    });
-
-    sourceLangEl.addEventListener("change", updateTargets);
-    sourceTextEl.addEventListener("input", updateWordCount);
-
-    async function checkHealth() {
-      try {
-        const res = await fetch(`${API_BASE_URL}/health`, { method: "GET" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        statusBadge.className = "status-badge ok";
-        statusText.textContent = `API Online (${(data.device || "gpu").toUpperCase()})`;
-      } catch (err) {
-        statusBadge.className = "status-badge err";
-        statusText.textContent = "API Offline / Unreachable";
-      }
-    }
-
-    async function doTranslate() {
-      hideAlert();
-      const text = sourceTextEl.value.trim();
-      const apiKey = apiKeyEl.value.trim();
-
-      if (!text) {
-        showAlert("Please enter some text to translate.");
-        return;
-      }
-      if (!apiKey) {
-        showAlert("Please enter your API key (X-API-Key) to translate.");
-        apiKeyEl.focus();
-        return;
-      }
-
-      translateBtn.disabled = true;
-      translateBtn.textContent = "Translating…";
-      metaEl.textContent = "Sending request to GPU API…";
-      const t0 = performance.now();
-
-      try {
-        const res = await fetch(`${API_BASE_URL}/translate`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            "X-API-Key": apiKey,
-          },
-          body: JSON.stringify({
-            text,
-            source_lang: sourceLangEl.value,
-            target_lang: targetLangEl.value,
-          }),
-        });
-
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          if (res.status === 401) {
-            throw new Error("Invalid API key (HTTP 401). Please check your X-API-Key.");
-          }
-          throw new Error(data.detail || `Request failed (HTTP ${res.status}).`);
-        }
-
-        outputTextEl.value = data.translation || "";
-        outputModelEl.textContent = data.model ? data.model.split("@")[0] : "";
-        const secs = ((performance.now() - t0) / 1000).toFixed(2);
-        metaEl.textContent = `Done in ${secs}s · ${data.source_lang} → ${data.target_lang}`;
-      } catch (err) {
-        showAlert(err.message || "Could not connect to the translation API.");
-        metaEl.textContent = "Failed";
-      } finally {
-        translateBtn.disabled = false;
-        translateBtn.textContent = "Translate";
-      }
-    }
-
-    translateBtn.addEventListener("click", doTranslate);
-
-    copyBtn.addEventListener("click", async () => {
-      if (!outputTextEl.value) return;
-      try {
-        await navigator.clipboard.writeText(outputTextEl.value);
-        showAlert("Translation copied to clipboard.", "ok");
-        setTimeout(hideAlert, 2000);
-      } catch (_) {
-        outputTextEl.select();
-        document.execCommand("copy");
-        showAlert("Translation copied to clipboard.", "ok");
-        setTimeout(hideAlert, 2000);
-      }
-    });
-
-    clearBtn.addEventListener("click", () => {
-      sourceTextEl.value = "";
-      outputTextEl.value = "";
-      outputModelEl.textContent = "";
-      metaEl.textContent = "Ready";
-      hideAlert();
-      updateWordCount();
-    });
-
-    updateTargets();
-    updateWordCount();
-    checkHealth();
   </script>
 </body>
 </html>
