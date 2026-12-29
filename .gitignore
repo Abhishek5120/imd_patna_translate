@@ -1,0 +1,24 @@
+# Environment variables & secrets
+.env
+*.env
+!.env.example
+
+# Runtime user data / feedback logs
+contribution_log.csv
+feedback_survey.csv
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environment
+.venv/
+venv/
+ENV/
+
+# Temporary files, caches & logs
+.cache/
+.pytest_cache/
+*.log
